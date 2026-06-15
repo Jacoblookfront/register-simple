@@ -1,0 +1,79 @@
+@import './base.css';
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════
+   Shared Form Styles (inherit from theme)
+   ═══════════════════════════════════════════ */
+
+/* Element Plus Overrides — applied globally via :root-level specificity */
+.el-button--primary {
+  --el-button-bg-color: var(--seal-red);
+  --el-button-border-color: var(--seal-red);
+  --el-button-hover-bg-color: var(--seal-red-light);
+  --el-button-hover-border-color: var(--seal-red-light);
+  --el-button-active-bg-color: var(--seal-red-dark);
+  --el-button-active-border-color: var(--seal-red-dark);
+}
+
+.el-input__wrapper {
+  box-shadow: 0 1px 4px var(--border-hairline) !important;
+  border: 1px solid var(--border-light) !important;
+  transition: all var(--transition-smooth) !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.el-input__wrapper:hover {
+  border-color: var(--antique-gold-light) !important;
+  box-shadow: 0 2px 8px var(--antique-gold-glow) !important;
+}
+
+.el-input__wrapper.is-focus {
+  border-color: var(--seal-red) !important;
+  box-shadow: 0 2px 12px var(--seal-red-glow) !important;
+}
+
+.el-tag {
+  border-radius: var(--radius-xs) !important;
+  font-family: var(--font-body) !important;
+}
+
+/* ═══════════════════════════════════════════
+   Page Transition
+   ═══════════════════════════════════════════ */
+
+.page-enter-active {
+  animation: pageEnter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Print / Selection
+   ═══════════════════════════════════════════ */
+
+@media print {
+  .ink-background,
+  .ink-particle {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}
